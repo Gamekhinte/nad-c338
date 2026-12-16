@@ -1,17 +1,16 @@
 :root {
-  --bg: #f4f1ec;
-  --card: #fbf9f5;
+  --bg: #f5f5f7;
+  --card: #ffffff;
   --ink: #1d1d1f;
   --text2: #424245;
   --muted: #6e6e73;
-  --line: #ddd6cb;
-  --soft: #eee8df;
+  --line: #d2d2d7;
+  --soft: #e8e8ed;
   --on-ink: #ffffff;
   --brass: #c49a5c;
   --on-brass: #1d1d1f;
   --wood: #2e1c12;
   --on-wood: #f4ece1;
-  --on-wood-muted: rgba(244, 236, 225, 0.68);
   --ok: #1a7f37;
   --err: #c9302c;
   color-scheme: light dark;
@@ -19,12 +18,12 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #000000;
-    --card: #1b1917;
+    --card: #1c1c1e;
     --ink: #f5f5f7;
     --text2: #d1d1d6;
     --muted: #8e8e93;
-    --line: #383430;
-    --soft: #2b2825;
+    --line: #38383a;
+    --soft: #2c2c2e;
     --brass: #d4ac6e;
     --on-ink: #1d1d1f;
     --ok: #30d158;
@@ -34,13 +33,7 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
-html { background: var(--wood); }
-body { margin: 0; background: transparent; color: var(--ink); }
-/* Holz liegt fest hinter allem, die Karten scrollen darüber */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1;
-  background: var(--wood) url(wood.jpg) center / cover no-repeat;
-}
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
 body {
   font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-user-select: none; user-select: none;
@@ -60,20 +53,18 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 /* Kopf */
 .top { display: flex; align-items: center; gap: 10px; padding: 16px 20px 8px; }
 .title { flex: 1; min-width: 0; }
-h1 { color: var(--on-wood); }
-#status { margin: 2px 0 0; font-size: 14px; color: var(--on-wood-muted); display: flex; align-items: center; gap: 6px; }
-#status::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--on-wood-muted); flex: none; }
+#status { margin: 2px 0 0; font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+#status::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--line); flex: none; }
 body.live #status::before { background: var(--ok); }
 body.problem #status::before { background: var(--err); }
 
 .icon-btn {
-  width: 48px; height: 48px; border: 0; border-radius: 12px; background: rgba(0, 0, 0, 0.32); color: var(--on-wood);
+  width: 48px; height: 48px; border: 0; border-radius: 12px;
   display: grid; place-items: center; cursor: pointer; transition: transform .1s, background .2s, color .2s;
 }
 .icon-btn:active { transform: scale(0.94); }
-.icon-btn.power.is-on { background: var(--brass); color: var(--on-brass); }
 
-main { padding: 10px 18px 0; display: grid; gap: 16px; max-width: 560px; margin: 0 auto; }
+main { padding: 8px 16px 0; display: grid; gap: 12px; max-width: 560px; margin: 0 auto; }
 .card { background: var(--card); border-radius: 24px; padding: 20px; }
 .row-head { display: flex; justify-content: space-between; align-items: baseline; }
 .row-head h2 { margin: 0; }
@@ -84,12 +75,27 @@ body.off .needs-on, body.nolink .needs-on { opacity: 0.35; pointer-events: none;
 
 /* Knöpfe */
 .btn {
-  border: 0; border-radius: 12px; background: var(--soft); padding: 12px 16px; font-weight: 600;
+  border: 0; border-radius: 12px; padding: 12px 16px; font-weight: 600;
   cursor: pointer; transition: transform .1s, background .2s;
 }
 .btn:active { transform: scale(0.97); }
-.btn.primary { background: var(--ink); color: var(--on-ink); }
 .btn:disabled { opacity: 0.5; }
+
+/* Holz auf allen Knöpfen */
+.icon-btn, .btn, .src {
+  background: var(--wood) url(wood-h.jpg) center / cover;
+  color: var(--on-wood);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+/* Jeder Knopf zeigt ein anderes Stück Maserung */
+.src:nth-child(2) { background-position: 20% 30%; }
+.src:nth-child(3) { background-position: 80% 70%; }
+.src:nth-child(4) { background-position: 40% 90%; }
+#volUp, .btn-row .btn + .btn { background-position: 70% 20%; }
+#btnMute { background-position: 30% 60%; }
+.icon-btn.power.is-on, .btn.mute.active, .src.active {
+  background: var(--brass); color: var(--on-brass); box-shadow: none;
+}
 
 /* Lautstärke */
 .vol-num { display: flex; align-items: baseline; gap: 6px; margin: 8px 0 18px; font-variant-numeric: tabular-nums; }
@@ -108,7 +114,6 @@ body.muted-on .slider .fill { background: var(--muted); }
 .vol-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 10px; margin-top: 12px; }
 .btn.square { height: 56px; padding: 0; display: grid; place-items: center; }
 .btn.mute { height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; }
-.btn.mute.active { background: var(--brass); color: var(--on-brass); }
 
 /* Quellen */
 .sources { display: grid; gap: 8px; }
@@ -118,12 +123,11 @@ body.muted-on .slider .fill { background: var(--muted); }
 .src-row.tall .src span { font-size: 15px; }
 .src {
   display: flex; align-items: center; gap: 10px; padding: 14px; border: 0; border-radius: 14px;
-  background: var(--soft); text-align: left; cursor: pointer; font-weight: 500; min-height: 56px;
+  text-align: left; cursor: pointer; font-weight: 500; min-height: 56px;
   transition: transform .1s, background .2s, color .2s;
 }
 .src:active { transform: scale(0.97); }
-.src.active { background: var(--brass); color: var(--on-brass); }
-.src small { display: block; font-size: 12px; opacity: .65; font-weight: 400; }
+.src small { display: block; font-size: 12px; opacity: .7; font-weight: 400; }
 
 /* Schalter */
 .switch-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; cursor: pointer; }
@@ -145,11 +149,9 @@ body.muted-on .slider .fill { background: var(--muted); }
 @keyframes up { from { transform: translateY(24px); opacity: 0; } }
 .sheet-bar {
   display: flex; align-items: center; justify-content: space-between;
-  padding: calc(env(safe-area-inset-top) + 12px) 20px 12px;
-  background: var(--wood) url(wood.jpg) center / cover;
+  padding: calc(env(safe-area-inset-top) + 12px) 20px 12px; border-bottom: 1px solid var(--line); background: var(--bg);
 }
-.sheet-bar h2 { margin: 0; color: var(--on-wood); }
-.sheet-bar .btn { background: var(--brass); color: var(--on-brass); }
+.sheet-bar h2 { margin: 0; }
 .small-btn { padding: 8px 14px; }
 .sheet-body { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 16px calc(env(safe-area-inset-bottom) + 32px); flex: 1; }
 .sheet-body > * { max-width: 560px; margin-left: auto; margin-right: auto; }
