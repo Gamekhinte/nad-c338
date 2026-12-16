@@ -14,9 +14,8 @@
 <link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (prefers-color-scheme: dark)" href="splash/splash-1260x2736-dark.png">
 <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (prefers-color-scheme: light)" href="splash/splash-1320x2868-light.png">
 <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (prefers-color-scheme: dark)" href="splash/splash-1320x2868-dark.png">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2e1c12">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -98,6 +97,13 @@
         </ol>
       </details>
       <details>
+        <summary>Spotify, Amazon Music und Co.</summary>
+        <p>Öffnest du die App und der Verstärker ist aus, schaltet sie ihn ein und wechselt auf deine Quelle. Das stellst du unten bei "Beim Öffnen der App" ein.</p>
+        <p><b>Bluetooth:</b> Koppel dein iPhone einmal mit dem C338. Danach verbindet sich das iPhone meistens von selbst, sobald der C338 auf Bluetooth steht. Klappt das nicht, im Kontrollzentrum oben rechts auf das Ausgabe-Symbol tippen und den C338 wählen.</p>
+        <p><b>Chromecast:</b> klingt besser als Bluetooth. In Spotify unten auf das Geräte-Symbol tippen und den C338 wählen, in Amazon Music auf das Cast-Symbol.</p>
+        <p>Den Lautsprecher direkt in Spotify oder Amazon Music auswählen kann diese App nicht, das lassen die Apps von außen nicht zu.</p>
+      </details>
+      <details>
         <summary>Was heißen die dB bei der Lautstärke?</summary>
         <p>Der C338 zählt in Dezibel. -80 dB ist fast lautlos, +12 dB ist ganz laut. 0 dB ist also schon ziemlich laut. Zum normalen Hören reichen meistens -45 bis -25 dB.</p>
         <p>Mit der Lautstärke-Grenze legst du fest, wie weit die App höchstens aufdrehen darf.</p>
@@ -120,6 +126,18 @@
         <summary>Was ist die Testseite?</summary>
         <p>Hier siehst du, was die App an den Verstärker schickt (mit &gt;) und was er antwortet (mit &lt;). Du kannst auch selbst Befehle senden, zum Beispiel <code>Main.Volume=-30</code> oder <code>Main?</code>.</p>
       </details>
+    </div>
+
+    <h3>Beim Öffnen der App</h3>
+    <div class="group">
+      <label class="switch-row">
+        <span><b>Verstärker einschalten</b><small>Nur wenn er gerade aus ist. Läuft er schon, ändert sich nichts.</small></span>
+        <input type="checkbox" id="swAutoOn"><i class="sw"></i>
+      </label>
+      <div class="field-row select-row">
+        <label for="selAutoSource">Dann wechseln auf</label>
+        <select id="selAutoSource"></select>
+      </div>
     </div>
 
     <h3>Gerät</h3>

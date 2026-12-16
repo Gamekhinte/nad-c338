@@ -274,13 +274,44 @@ function connectEvents() {
     if (Date.now() < localVolUntil) delete diff['Main.Volume'];
     Object.assign(S, diff);
     render();
+    autoStart();
   });
   es.addEventListener('log', (e) => addLogLine(JSON.parse(e.data)));
 }
 
+// ---------- Beim Öffnen direkt loslegen ----------
+// Ist der Verstärker aus, wenn du die App öffnest: einschalten und auf deine Quelle wechseln.
+// Läuft er schon, bleibt alles, wie es ist.
+let autoArmed = true;
+const autoOn = () => localStorage.getItem('nad.autoOn') !== '0';
+const autoSource = () => localStorage.getItem('nad.autoSource') ?? 'Wireless';
+
+function autoStart() {
+  if (!autoArmed || !st.connected || !('Main.Power' in S)) return;
+  autoArmed = false;
+  if (!autoOn() || isOn('Main.Power')) return;
+  const src = autoSource();
+  const name = SOURCES.find((s) => s.id === src)?.name;
+  toast(name ? `Schalte ein und wechsle auf ${name}` : 'Schalte ein');
+  S['Main.Power'] = 'On'; render();
+  cmd('Main.Power=On');
+  if (!src) return;
+  // Der C338 braucht nach dem Einschalten einen Moment, bevor er Befehle annimmt
+  const trySource = (n) => setTimeout(() => {
+    if (S['Main.Source'] === src || n > 3) return;
+    cmd(`Main.Source=${src}`);
+    trySource(n + 1);
+  }, n === 0 ? 1500 : 2000);
+  trySource(0);
+}
+
 // iOS friert Seiten im Hintergrund ein, beim Zurückkommen neu verbinden
+let hiddenAt = 0;
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && (!es || es.readyState === 2)) connectEvents();
+  if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+  // Nach mehr als 5 Minuten weg zählt es wie neu geöffnet
+  if (hiddenAt && Date.now() - hiddenAt > 5 * 60 * 1000) { autoArmed = true; autoStart(); }
+  if (!es || es.readyState === 2) connectEvents();
 });
 
 // ---------- Einstellungen ----------
@@ -382,6 +413,19 @@ function setup() {
   };
   $('#btnRaw').onclick = sendRaw;
   $('#rawCmd').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendRaw(); });
+
+  // Beim Öffnen
+  const sel = $('#selAutoSource');
+  sel.innerHTML = '<option value="">Nicht wechseln</option>' +
+    SOURCES.map((s) => `<option value="${s.id}">${s.name}</option>`).join('');
+  sel.value = autoSource();
+  sel.onchange = () => localStorage.setItem('nad.autoSource', sel.value);
+  $('#swAutoOn').checked = autoOn();
+  $('#swAutoOn').onchange = () => {
+    localStorage.setItem('nad.autoOn', $('#swAutoOn').checked ? '1' : '0');
+    sel.disabled = !$('#swAutoOn').checked;
+  };
+  sel.disabled = !autoOn();
 
   renderSourceToggles();
   render();
