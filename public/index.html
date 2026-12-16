@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>NAD C338</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NAD C338">
+<!-- Startbilder für iPhone 17, Air und 17 Pro Max (hell und dunkel) -->
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (prefers-color-scheme: light)" href="splash/splash-1206x2622-light.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (prefers-color-scheme: dark)" href="splash/splash-1206x2622-dark.png">
+<link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (prefers-color-scheme: light)" href="splash/splash-1260x2736-light.png">
+<link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (prefers-color-scheme: dark)" href="splash/splash-1260x2736-dark.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (prefers-color-scheme: light)" href="splash/splash-1320x2868-light.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (prefers-color-scheme: dark)" href="splash/splash-1320x2868-dark.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="loading">
+
+<div id="splash" class="splash" aria-hidden="true">
+  <img src="icon-512.png" alt="">
+  <p class="brand">screame <b>sound</b></p>
+</div>
+
+<header class="top">
+  <div class="title">
+    <h1>NAD C338</h1>
+    <p id="status">Verbinde</p>
+  </div>
+  <button id="btnSettings" class="icon-btn" aria-label="Einstellungen"></button>
+  <button id="btnPower" class="icon-btn power" aria-label="Ein oder aus"></button>
+</header>
+
+<main>
+  <section id="notice" class="card notice" hidden>
+    <p id="noticeText"></p>
+    <button id="noticeBtn" class="btn primary"></button>
+  </section>
+
+  <section class="card vol needs-on">
+    <div class="row-head">
+      <h2>Lautstärke</h2>
+      <span id="volLimit" class="muted small"></span>
+    </div>
+    <div class="vol-num"><span id="volVal">--</span><span class="unit">dB</span></div>
+    <div id="slider" class="slider" role="slider" aria-label="Lautstärke" tabindex="0">
+      <div class="fill"></div>
+    </div>
+    <div class="vol-row">
+      <button id="volDown" class="btn square" aria-label="Leiser"></button>
+      <button id="btnMute" class="btn mute"><span class="ico"></span><span class="lbl">Stumm</span></button>
+      <button id="volUp" class="btn square" aria-label="Lauter"></button>
+    </div>
+  </section>
+
+  <section class="card needs-on">
+    <h2>Quelle</h2>
+    <div id="sources" class="sources"></div>
+  </section>
+
+  <section class="card needs-on">
+    <h2>Klang</h2>
+    <label class="switch-row">
+      <span><b>Bass EQ</b><small>Mehr Tiefbass für kleine Boxen</small></span>
+      <input type="checkbox" id="swBass" data-key="Main.Bass"><i class="sw"></i>
+    </label>
+  </section>
+</main>
+
+<!-- Einstellungen -->
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-bar">
+    <h2>Einstellungen</h2>
+    <button id="btnClose" class="btn small-btn">Fertig</button>
+  </div>
+  <div class="sheet-body">
+
+    <h3>Erklärung</h3>
+    <div class="group help">
+      <details>
+        <summary>Wie funktioniert die App?</summary>
+        <p>Dein iPhone kann nicht direkt mit dem Verstärker reden. Deshalb läuft auf einem alten Android-Handy eine kleine Brücke. Die App schickt ihre Befehle an die Brücke, die Brücke gibt sie über dein WLAN an den C338 weiter.</p>
+        <p>Darum müssen alle drei im selben WLAN sein und das Android-Handy muss an bleiben. Der Bildschirm darf aus sein.</p>
+      </details>
+      <details>
+        <summary>Einrichten in 3 Schritten</summary>
+        <ol>
+          <li>Auf dem Android-Handy in Termux die Brücke starten. Wie das geht, steht in der Anleitung auf GitHub (github.com/Gamekhinte/nad-c338).</li>
+          <li>Auf dem iPhone in Safari die Adresse der Brücke öffnen, zum Beispiel <code>http://192.168.178.50:8338</code>. Dann Teilen und "Zum Home-Bildschirm".</li>
+          <li>Unten bei Verbindung auf "Im Netz suchen" tippen. Die Brücke merkt sich den Verstärker.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Was heißen die dB bei der Lautstärke?</summary>
+        <p>Der C338 zählt in Dezibel. -80 dB ist fast lautlos, +12 dB ist ganz laut. 0 dB ist also schon ziemlich laut. Zum normalen Hören reichen meistens -45 bis -25 dB.</p>
+        <p>Mit der Lautstärke-Grenze legst du fest, wie weit die App höchstens aufdrehen darf.</p>
+      </details>
+      <details>
+        <summary>Was machen die Einstellungen?</summary>
+        <p><b>Bass EQ:</b> hebt den Tiefbass an. Gut für kleine Regalboxen, bei großen Standboxen eher aus.</p>
+        <p><b>Auto-Standby:</b> der Verstärker geht nach einer Weile ohne Ton von selbst in Standby.</p>
+        <p><b>Auto-Sense:</b> der Verstärker wacht auf, sobald an einem Eingang Ton ankommt.</p>
+        <p><b>Netzwerk-Standby:</b> hält im Standby die Netzwerkverbindung. Ohne das kann die App ihn nicht einschalten.</p>
+        <p><b>Quellen anzeigen:</b> blendet Eingänge aus, an denen bei dir nichts hängt. Gilt nur für dieses iPhone.</p>
+      </details>
+      <details>
+        <summary>Es geht etwas nicht</summary>
+        <p><b>Brücke nicht erreichbar:</b> Ist das Android-Handy an, im WLAN und läuft Termux? Akku-Sparen für Termux muss aus sein.</p>
+        <p><b>Verstärker nicht erreichbar:</b> Steckt der C338 im Strom, ist er im WLAN und ist Netzwerk-Standby an? Notfalls einmal am Gerät einschalten.</p>
+        <p><b>Eine Quelle schaltet nicht:</b> Am Gerät auf die Quelle umschalten und auf der Testseite <code>Main?</code> senden. Bei <code>Main.Source</code> steht dann der richtige Name.</p>
+      </details>
+      <details>
+        <summary>Was ist die Testseite?</summary>
+        <p>Hier siehst du, was die App an den Verstärker schickt (mit &gt;) und was er antwortet (mit &lt;). Du kannst auch selbst Befehle senden, zum Beispiel <code>Main.Volume=-30</code> oder <code>Main?</code>.</p>
+      </details>
+    </div>
+
+    <h3>Gerät</h3>
+    <div class="group">
+      <div class="seg-row">
+        <span><b>Display-Helligkeit</b></span>
+        <div class="seg" id="segBright">
+          <button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button>
+        </div>
+      </div>
+      <label class="switch-row">
+        <span><b>Auto-Standby</b><small>Geht nach einer Weile ohne Signal in Standby</small></span>
+        <input type="checkbox" data-key="Main.AutoStandby"><i class="sw"></i>
+      </label>
+      <label class="switch-row">
+        <span><b>Auto-Sense</b><small>Wacht auf, sobald an einem Eingang Ton kommt</small></span>
+        <input type="checkbox" data-key="Main.AutoSense"><i class="sw"></i>
+      </label>
+      <label class="switch-row">
+        <span><b>Netzwerk-Standby</b><small>Lass das an. Sonst kann die App ihn nicht mehr einschalten.</small></span>
+        <input type="checkbox" data-key="Main.ControlStandby" data-confirm="Ohne Netzwerk-Standby ist der Verstärker im Standby nicht mehr erreichbar. Einschalten geht dann nur noch am Gerät. Trotzdem ausschalten?"><i class="sw"></i>
+      </label>
+    </div>
+
+    <h3>Lautstärke-Grenze</h3>
+    <div class="group">
+      <div class="limit-row">
+        <input type="range" id="limit" min="-40" max="12" step="0.5">
+        <span id="limitVal" class="mono"></span>
+      </div>
+      <p class="muted small pad">Lauter als das geht es über die App nicht. Schützt deine Boxen, falls du dich vertippst.</p>
+    </div>
+
+    <h3>Quellen anzeigen</h3>
+    <div class="group" id="sourceToggles"></div>
+
+    <h3>Verbindung</h3>
+    <div class="group">
+      <div class="field-row">
+        <label for="ampHost">IP des Verstärkers</label>
+        <input id="ampHost" inputmode="decimal" autocomplete="off" placeholder="z. B. 192.168.178.40">
+      </div>
+      <div class="btn-row">
+        <button id="btnSaveHost" class="btn primary">Speichern</button>
+        <button id="btnScan" class="btn">Im Netz suchen</button>
+      </div>
+      <p id="scanInfo" class="muted small pad"></p>
+    </div>
+
+    <h3>Testseite</h3>
+    <div class="group">
+      <div class="field-row inline">
+        <input id="rawCmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Main.Volume?">
+        <button id="btnRaw" class="btn primary">Senden</button>
+      </div>
+      <pre id="log" class="log"></pre>
+    </div>
+
+    <h3>Gerätedaten</h3>
+    <div class="group"><dl id="info" class="info"></dl></div>
+
+    <p class="foot">screame sound · Steuerung für den NAD C338<br>Nicht von NAD. NAD ist eine Marke von Lenbrook.</p>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
